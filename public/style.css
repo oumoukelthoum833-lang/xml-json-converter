@@ -1,0 +1,132 @@
+:root {
+  --ink: #1b2a2e;
+  --muted: #5b6b6f;
+  --line: #d5dfe0;
+  --panel: #ffffff;
+  --page: #f3f6f6;
+  --brand: #12343b;
+  --accent: #c8553d;
+  --accent-dark: #a8432d;
+  --ok: #1f7a4d;
+  --error: #b3261e;
+  --mono: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  line-height: 1.45;
+}
+
+.top {
+  background: var(--brand);
+  color: #fff;
+  padding: 22px 32px;
+}
+.top h1 { margin: 0; font-size: 1.6rem; letter-spacing: 0.2px; }
+.top p { margin: 4px 0 0; color: #cfe0e0; font-size: 0.95rem; }
+.arrow { color: #f2b8a8; padding: 0 2px; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label, .field legend { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+select, button {
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+select:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible {
+  outline: 3px solid #8fc1c9;
+  outline-offset: 1px;
+}
+
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding: 9px 22px; }
+button.primary:hover { background: var(--accent-dark); }
+button.secondary:hover { background: #eef3f3; }
+button.small { padding: 4px 10px; font-size: 0.85rem; }
+.icon-button { font-size: 1.2rem; line-height: 1; padding: 7px 12px; }
+
+.approach { border: 0; padding: 0; margin: 0; flex-direction: column; }
+.approach label { display: inline-flex; gap: 6px; align-items: center; font-weight: 400; color: var(--ink); font-size: 0.95rem; }
+.approach { flex-direction: column; }
+.approach.disabled { opacity: 0.45; }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.95rem; padding-bottom: 8px; }
+.check.disabled { opacity: 0.45; }
+.spacer { flex: 1 1 4px; }
+
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.pane {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pane-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 30px; }
+.pane-head h2 { margin: 0; font-size: 1rem; }
+.pane-actions { display: flex; gap: 6px; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+
+textarea {
+  width: 100%;
+  min-height: 340px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfdfd;
+  color: var(--ink);
+  tab-size: 2;
+}
+textarea[readonly] { background: #f4f8f8; }
+.drag textarea#input { border-color: var(--accent); background: #fff7f4; }
+
+.status { min-height: 1.6em; margin: 12px 2px 0; font-weight: 600; }
+.status.ok { color: var(--ok); }
+.status.error { color: var(--error); white-space: pre-wrap; }
+
+.notes { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; }
+.notes summary { cursor: pointer; font-weight: 600; }
+.notes ul { margin: 10px 0 4px; padding-left: 20px; }
+.notes code { background: #eef3f3; padding: 1px 5px; border-radius: 4px; font-family: var(--mono); font-size: 0.88rem; }
+
+.xsd { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 8px; }
+.xsd h2 { margin: 0; font-size: 1rem; }
+.xsd textarea { min-height: 200px; }
+button.primary.small { padding: 4px 14px; }
+
+@media (max-width: 820px) {
+  .panes { grid-template-columns: 1fr; }
+  textarea { min-height: 280px; }
+  .spacer { display: none; }
+}

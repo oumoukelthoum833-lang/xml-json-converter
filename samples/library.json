@@ -1,0 +1,21 @@
+{
+  "library": {
+    "@name": "Faculty library",
+    "book": [
+      {
+        "@id": "1",
+        "title": "Data Exchange and Interoperability",
+        "author": "A. Student",
+        "year": "2026",
+        "tags": { "tag": ["xml", "json", "yaml"] }
+      },
+      {
+        "@id": "2",
+        "title": "Web Services in Practice",
+        "author": "B. Author",
+        "year": "2024",
+        "tags": { "tag": ["rest", "soap"] }
+      }
+    ]
+  }
+}

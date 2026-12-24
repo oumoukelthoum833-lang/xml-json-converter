@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bouteilles>
+
+  <bouteille>
+    <marque>AinImouzer</marque>
+    <contenance unite="cl">150</contenance>
+    <composition>
+      <ions type="positif">
+        <ion nom="calcium" unite="mg/l">71</ion>
+        <ion nom="magnesium" unite="mg/l">5.5</ion>
+      </ions>
+      <ions type="negatif">
+        <ion nom="chlorure" unite="mg/l">20</ion>
+        <ion nom="nitrate" unite="mg/l">1</ion>
+      </ions>
+      <autres>
+        <materiau nom="fer" etat="en suspension"/>
+      </autres>
+    </composition>
+    <source>
+      <nom>Imouzer la Source</nom>
+      <region>Fes-Boulemane</region>
+    </source>
+    <codeBarre>3274080005006</codeBarre>
+    <ph>7.45</ph>
+  </bouteille>
+
+  <bouteille>
+    <marque>EauHammat</marque>
+    <contenance unite="cl">50</contenance>
+    <composition>
+      <ions type="positif">
+        <ion nom="calcium" unite="mg/l">98</ion>
+        <ion nom="magnesium" unite="mg/l">4</ion>
+      </ions>
+      <ions type="negatif">
+        <ion nom="chlorure" unite="mg/l">3.6</ion>
+        <ion nom="nitrate" unite="mg/l">2</ion>
+      </ions>
+    </composition>
+    <source>
+      <nom>Ain Hammat</nom>
+      <region>Tafilalet</region>
+    </source>
+    <codeBarre>3268840001003</codeBarre>
+    <ph>7.4</ph>
+  </bouteille>
+
+  <bouteille>
+    <marque>SidiSami</marque>
+    <contenance unite="cl">50</contenance>
+    <composition>
+      <ions type="positif">
+        <ion nom="calcium" unite="mg/l">11.5</ion>
+        <ion nom="magnesium" unite="mg/l">8.0</ion>
+      </ions>
+      <ions type="negatif">
+        <ion nom="chlorure" unite="mg/l">13.5</ion>
+        <ion nom="nitrate" unite="mg/l">6.3</ion>
+      </ions>
+      <autres>
+        <materiau nom="silice" etat="particules"/>
+      </autres>
+    </composition>
+    <source>
+      <nom>MoulaySami</nom>
+      <region>SoussMassaDaraa</region>
+    </source>
+    <codeBarre>3057640117008</codeBarre>
+    <ph>7</ph>
+  </bouteille>
+
+</bouteilles>

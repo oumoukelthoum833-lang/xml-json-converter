@@ -1,0 +1,12 @@
+server:
+  host: localhost
+  port: 8080
+  tls: false
+users:
+  - name: Amina
+    roles: [admin, editor]
+  - name: Youssef
+    roles: [reader]
+features:
+  - search
+  - export

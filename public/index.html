@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON / XML / YAML Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>JSON <span class="arrow">&#8644;</span> XML <span class="arrow">&#8644;</span> YAML</h1>
+      <p>Convert data between formats. Node.js mini project: Data Exchange and Interoperability.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Conversion settings">
+      <div class="field">
+        <label for="from">From</label>
+        <select id="from">
+          <option value="json">JSON</option>
+          <option value="xml" selected>XML</option>
+          <option value="yaml">YAML</option>
+        </select>
+      </div>
+
+      <button id="swap" class="icon-button" type="button" title="Swap formats (the output becomes the input)" aria-label="Swap formats">&#8644;</button>
+
+      <div class="field">
+        <label for="to">To</label>
+        <select id="to">
+          <option value="json" selected>JSON</option>
+          <option value="xml">XML</option>
+          <option value="yaml">YAML</option>
+        </select>
+      </div>
+
+      <fieldset class="field approach" id="approach-group">
+        <legend>XML approach</legend>
+        <label><input type="radio" name="approach" value="library" checked> Library</label>
+        <label><input type="radio" name="approach" value="manual"> Manual parser</label>
+      </fieldset>
+
+      <label class="check" id="infer-label">
+        <input type="checkbox" id="infer"> Detect numbers and booleans
+      </label>
+
+      <div class="spacer"></div>
+
+      <select id="samples" aria-label="Load an example">
+        <option value="">Load an example...</option>
+      </select>
+      <button id="open" class="secondary" type="button">Open file</button>
+      <input id="file" type="file" accept=".json,.xml,.yaml,.yml,.txt" hidden>
+      <button id="clear" class="secondary" type="button">Clear</button>
+      <button id="convert" class="primary" type="button">Convert</button>
+    </section>
+
+    <section class="panes">
+      <div class="pane">
+        <div class="pane-head">
+          <h2 id="input-title">Input (XML)</h2>
+          <span id="file-name" class="muted"></span>
+        </div>
+        <textarea id="input" spellcheck="false" placeholder="Paste or type your data here, or drop a file. Ctrl+Enter converts."></textarea>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <h2 id="output-title">Output (JSON)</h2>
+          <div class="pane-actions">
+            <button id="copy" class="secondary small" type="button">Copy</button>
+            <button id="download" class="secondary small" type="button">Download</button>
+          </div>
+        </div>
+        <textarea id="output" spellcheck="false" readonly placeholder="The result appears here."></textarea>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section class="xsd" aria-label="XSD tools">
+      <div class="pane-head">
+        <h2>XSD schema (validation)</h2>
+        <div class="pane-actions">
+          <button id="xsd-sample" class="secondary small" type="button">Load example</button>
+          <button id="xsd-generate" class="secondary small" type="button" title="Build an XSD from the XML in the input box">Generate from input XML</button>
+          <button id="xsd-validate" class="primary small" type="button" title="Check the XML in the input box against this XSD">Validate input XML</button>
+        </div>
+      </div>
+      <textarea id="xsd" spellcheck="false" placeholder="Paste an XSD schema here, or generate one from the XML in the input box (set &quot;From&quot; to XML)."></textarea>
+      <p id="xsd-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <details class="notes">
+      <summary>How XML is mapped to JSON</summary>
+      <ul>
+        <li>An attribute becomes a key that starts with <code>@</code> (<code>id="7"</code> gives <code>"@id": "7"</code>).</li>
+        <li>The text of an element that also has attributes or children becomes <code>"#text"</code>.</li>
+        <li>Sibling elements with the same name become an array.</li>
+        <li>A JSON document that has several top-level keys is wrapped in a <code>&lt;root&gt;</code> element, because XML has only one root.</li>
+        <li>XML has no types: all values are text, unless you tick "Detect numbers and booleans".</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

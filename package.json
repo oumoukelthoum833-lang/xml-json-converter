@@ -1,0 +1,22 @@
+{
+  "name": "json-xml-yaml-converter",
+  "version": "1.0.0",
+  "description": "Convert data between JSON, XML and YAML (Node.js mini project: Data Exchange and Interoperability)",
+  "main": "src/convert.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "cli": "node src/cli.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "fast-xml-parser": "^5.12.1",
+    "js-yaml": "^5.6.1",
+    "xmllint-wasm": "^5.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

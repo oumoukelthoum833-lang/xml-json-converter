@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<journalseance>
+  <seance date="2005-11-19" type="course" rythmcard="158">
+    <duree>PT45M</duree>
+    <distance unites="kilometres">5.5</distance>
+    <lieu>Route Sefrou</lieu>
+    <commentaires>Milieu de matinée, un peu venteux.</commentaires>
+  </seance>
+  <seance date="2005-11-21" type="cyclisme" rythmcard="153">
+    <duree>PT2H30M</duree>
+    <distance unites="miles">37.0</distance>
+    <lieu>Forêt Ain chkaf</lieu>
+    <commentaires>Parcours en colline.</commentaires>
+  </seance>
+</journalseance>
